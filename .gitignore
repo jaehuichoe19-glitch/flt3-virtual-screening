@@ -1,0 +1,9 @@
+﻿# Local virtual environment
+.venv/
+__pycache__/
+
+# Distributed large files
+chembl_37_admet_ai_predictions.csv
+chembl_37_id_smiles.txt
+chembl_37_id_smiles.zip
+data/raw/

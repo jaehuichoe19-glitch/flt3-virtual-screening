@@ -1,0 +1,5 @@
+drug,chembl_id,in_dataset,pchembl_median,label,split
+Gilteritinib,CHEMBL3545311,True,6.8,0,test
+Quizartinib,CHEMBL576982,True,8.01,1,train
+Sorafenib,CHEMBL1336,True,7.36,1,val
+Sunitinib,CHEMBL535,True,7.52,1,train

@@ -1,0 +1,24 @@
+{
+  "active_cut_pchembl": 7.0,
+  "seed": 42,
+  "tie_break": "scaffold name ascending",
+  "n_molecules": 4251,
+  "n_active": 2255,
+  "n_inactive": 1996,
+  "active_ratio": 0.5305,
+  "n_scaffolds": 2069,
+  "split_sizes": {
+    "train": 3401,
+    "test": 425,
+    "val": 425
+  },
+  "split_active_ratio": {
+    "test": 0.6212,
+    "train": 0.5151,
+    "val": 0.5624
+  },
+  "scaffold_overlap_between_splits": 0,
+  "median_measurements_per_molecule": 1.0,
+  "molecules_with_spread_gt_1_log": 161,
+  "failures": 14367
+}

@@ -1,0 +1,128 @@
+파일: C:\Users\DS\딥러닝\chembl_37_admet_ai_predictions.csv
+CSV 헤더: chembl_id, smiles, molecular_weight, logP, hydrogen_bond_acceptors, hydrogen_bond_donors, Lipinski, QED, stereo_centers, tpsa, PAINS_alert, BRENK_alert, NIH_alert, AMES, BBB_Martins, Bioavailability_Ma, CYP1A2_Veith, CYP2C19_Veith, CYP2C9_Substrate_CarbonMangels, CYP2C9_Veith, CYP2D6_Substrate_CarbonMangels, CYP2D6_Veith, CYP3A4_Substrate_CarbonMangels, CYP3A4_Veith, Carcinogens_Lagunin, ClinTox, DILI, HIA_Hou, NR-AR-LBD, NR-AR, NR-AhR, NR-Aromatase, NR-ER-LBD, NR-ER, NR-PPAR-gamma, PAMPA_NCATS, Pgp_Broccatelli, SR-ARE, SR-ATAD5, SR-HSE, SR-MMP, SR-p53, Skin_Reaction, hERG, Caco2_Wang, Clearance_Hepatocyte_AZ, Clearance_Microsome_AZ, Half_Life_Obach, HydrationFreeEnergy_FreeSolv, LD50_Zhu, Lipophilicity_AstraZeneca, PPBR_AZ, Solubility_AqSolDB, VDss_Lombardo, molecular_weight_drugbank_approved_percentile, logP_drugbank_approved_percentile, hydrogen_bond_acceptors_drugbank_approved_percentile, hydrogen_bond_donors_drugbank_approved_percentile, Lipinski_drugbank_approved_percentile, QED_drugbank_approved_percentile, stereo_centers_drugbank_approved_percentile, tpsa_drugbank_approved_percentile, PAINS_alert_drugbank_approved_percentile, BRENK_alert_drugbank_approved_percentile, NIH_alert_drugbank_approved_percentile, AMES_drugbank_approved_percentile, BBB_Martins_drugbank_approved_percentile, Bioavailability_Ma_drugbank_approved_percentile, CYP1A2_Veith_drugbank_approved_percentile, CYP2C19_Veith_drugbank_approved_percentile, CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile, CYP2C9_Veith_drugbank_approved_percentile, CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile, CYP2D6_Veith_drugbank_approved_percentile, CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile, CYP3A4_Veith_drugbank_approved_percentile, Carcinogens_Lagunin_drugbank_approved_percentile, ClinTox_drugbank_approved_percentile, DILI_drugbank_approved_percentile, HIA_Hou_drugbank_approved_percentile, NR-AR-LBD_drugbank_approved_percentile, NR-AR_drugbank_approved_percentile, NR-AhR_drugbank_approved_percentile, NR-Aromatase_drugbank_approved_percentile, NR-ER-LBD_drugbank_approved_percentile, NR-ER_drugbank_approved_percentile, NR-PPAR-gamma_drugbank_approved_percentile, PAMPA_NCATS_drugbank_approved_percentile, Pgp_Broccatelli_drugbank_approved_percentile, SR-ARE_drugbank_approved_percentile, SR-ATAD5_drugbank_approved_percentile, SR-HSE_drugbank_approved_percentile, SR-MMP_drugbank_approved_percentile, SR-p53_drugbank_approved_percentile, Skin_Reaction_drugbank_approved_percentile, hERG_drugbank_approved_percentile, Caco2_Wang_drugbank_approved_percentile, Clearance_Hepatocyte_AZ_drugbank_approved_percentile, Clearance_Microsome_AZ_drugbank_approved_percentile, Half_Life_Obach_drugbank_approved_percentile, HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile, LD50_Zhu_drugbank_approved_percentile, Lipophilicity_AstraZeneca_drugbank_approved_percentile, PPBR_AZ_drugbank_approved_percentile, Solubility_AqSolDB_drugbank_approved_percentile, VDss_Lombardo_drugbank_approved_percentile
+전체 행 수: 2,897,818
+
+[분자량 500 초과 샘플 10개]
+MW=2883.389999999997, logP=-16.6611000000001, HBA=40.0, HBD=40.0, Lipinski=1.0
+MW=3548.212999999991, logP=-12.195800000000188, HBA=46.0, HBD=48.0, Lipinski=1.0
+MW=2598.156999999996, logP=-5.586399999999988, HBA=41.0, HBD=35.0, Lipinski=1.0
+MW=580.5830000000003, logP=0.4304000000000012, HBA=13.0, HBD=2.0, Lipinski=2.0
+MW=622.6350000000003, logP=1.1223000000000047, HBA=9.0, HBD=4.0, Lipinski=3.0
+MW=1333.6099999999997, logP=3.930000000000013, HBA=24.0, HBD=7.0, Lipinski=1.0
+MW=618.6860000000001, logP=6.858700000000008, HBA=8.0, HBD=0.0, Lipinski=2.0
+MW=1115.3939999999998, logP=1.1734000000000122, HBA=13.0, HBD=12.0, Lipinski=1.0
+MW=985.127, logP=0.6314000000000108, HBA=19.0, HBD=9.0, Lipinski=1.0
+MW=1023.8259999999999, logP=4.001200000000006, HBA=3.0, HBD=1.0, Lipinski=3.0
+Lipinski 판별: 충족 수로 해석하는 것이 타당합니다.
+
+[예측값 통계: 최소 / 최대 / 평균]
+hERG: 4.51876e-25 / 1 / 0.609304
+AMES: 5.72815e-18 / 0.999999 / 0.324642
+DILI: 2.69255e-24 / 1 / 0.729676
+Solubility_AqSolDB: -16.3021 / 62.8199 / -4.26136
+
+[결측치가 있는 열]
+molecular_weight: 15
+logP: 15
+hydrogen_bond_acceptors: 15
+hydrogen_bond_donors: 15
+Lipinski: 15
+QED: 15
+stereo_centers: 15
+tpsa: 15
+PAINS_alert: 15
+BRENK_alert: 15
+NIH_alert: 15
+AMES: 15
+BBB_Martins: 15
+Bioavailability_Ma: 15
+CYP1A2_Veith: 15
+CYP2C19_Veith: 15
+CYP2C9_Substrate_CarbonMangels: 15
+CYP2C9_Veith: 15
+CYP2D6_Substrate_CarbonMangels: 15
+CYP2D6_Veith: 15
+CYP3A4_Substrate_CarbonMangels: 15
+CYP3A4_Veith: 15
+Carcinogens_Lagunin: 15
+ClinTox: 15
+DILI: 15
+HIA_Hou: 15
+NR-AR-LBD: 15
+NR-AR: 15
+NR-AhR: 15
+NR-Aromatase: 15
+NR-ER-LBD: 15
+NR-ER: 15
+NR-PPAR-gamma: 15
+PAMPA_NCATS: 15
+Pgp_Broccatelli: 15
+SR-ARE: 15
+SR-ATAD5: 15
+SR-HSE: 15
+SR-MMP: 15
+SR-p53: 15
+Skin_Reaction: 15
+hERG: 15
+Caco2_Wang: 15
+Clearance_Hepatocyte_AZ: 15
+Clearance_Microsome_AZ: 15
+Half_Life_Obach: 15
+HydrationFreeEnergy_FreeSolv: 15
+LD50_Zhu: 15
+Lipophilicity_AstraZeneca: 15
+PPBR_AZ: 15
+Solubility_AqSolDB: 15
+VDss_Lombardo: 15
+molecular_weight_drugbank_approved_percentile: 15
+logP_drugbank_approved_percentile: 15
+hydrogen_bond_acceptors_drugbank_approved_percentile: 15
+hydrogen_bond_donors_drugbank_approved_percentile: 15
+Lipinski_drugbank_approved_percentile: 15
+QED_drugbank_approved_percentile: 15
+stereo_centers_drugbank_approved_percentile: 15
+tpsa_drugbank_approved_percentile: 15
+PAINS_alert_drugbank_approved_percentile: 15
+BRENK_alert_drugbank_approved_percentile: 15
+NIH_alert_drugbank_approved_percentile: 15
+AMES_drugbank_approved_percentile: 15
+BBB_Martins_drugbank_approved_percentile: 15
+Bioavailability_Ma_drugbank_approved_percentile: 15
+CYP1A2_Veith_drugbank_approved_percentile: 15
+CYP2C19_Veith_drugbank_approved_percentile: 15
+CYP2C9_Substrate_CarbonMangels_drugbank_approved_percentile: 15
+CYP2C9_Veith_drugbank_approved_percentile: 15
+CYP2D6_Substrate_CarbonMangels_drugbank_approved_percentile: 15
+CYP2D6_Veith_drugbank_approved_percentile: 15
+CYP3A4_Substrate_CarbonMangels_drugbank_approved_percentile: 15
+CYP3A4_Veith_drugbank_approved_percentile: 15
+Carcinogens_Lagunin_drugbank_approved_percentile: 15
+ClinTox_drugbank_approved_percentile: 15
+DILI_drugbank_approved_percentile: 15
+HIA_Hou_drugbank_approved_percentile: 15
+NR-AR-LBD_drugbank_approved_percentile: 15
+NR-AR_drugbank_approved_percentile: 15
+NR-AhR_drugbank_approved_percentile: 15
+NR-Aromatase_drugbank_approved_percentile: 15
+NR-ER-LBD_drugbank_approved_percentile: 15
+NR-ER_drugbank_approved_percentile: 15
+NR-PPAR-gamma_drugbank_approved_percentile: 15
+PAMPA_NCATS_drugbank_approved_percentile: 15
+Pgp_Broccatelli_drugbank_approved_percentile: 15
+SR-ARE_drugbank_approved_percentile: 15
+SR-ATAD5_drugbank_approved_percentile: 15
+SR-HSE_drugbank_approved_percentile: 15
+SR-MMP_drugbank_approved_percentile: 15
+SR-p53_drugbank_approved_percentile: 15
+Skin_Reaction_drugbank_approved_percentile: 15
+hERG_drugbank_approved_percentile: 15
+Caco2_Wang_drugbank_approved_percentile: 15
+Clearance_Hepatocyte_AZ_drugbank_approved_percentile: 15
+Clearance_Microsome_AZ_drugbank_approved_percentile: 15
+Half_Life_Obach_drugbank_approved_percentile: 15
+HydrationFreeEnergy_FreeSolv_drugbank_approved_percentile: 15
+LD50_Zhu_drugbank_approved_percentile: 15
+Lipophilicity_AstraZeneca_drugbank_approved_percentile: 15
+PPBR_AZ_drugbank_approved_percentile: 15
+Solubility_AqSolDB_drugbank_approved_percentile: 15
+VDss_Lombardo_drugbank_approved_percentile: 15

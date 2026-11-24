@@ -1,0 +1,11 @@
+step,rows,molecules
+00_raw,20112,8899
+01_type_IC50_Ki,8663,6128
+02_relation_eq,5797,4288
+03_units_nM,5784,4276
+04_assay_B_F,5768,4260
+05_pchembl_present,5747,4253
+06_validity_clean,5747,4253
+07_smiles_present,5745,4251
+08_unique_molecules,4251,4251
+09_rdkit_parsed,4251,4251

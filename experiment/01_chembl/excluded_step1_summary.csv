@@ -1,0 +1,7 @@
+reason,n
+standard_type not IC50/Ki,11449
+standard_relation != '=',2866
+pchembl_value missing,21
+assay_type not B/F,16
+standard_units != nM,13
+smiles missing,2

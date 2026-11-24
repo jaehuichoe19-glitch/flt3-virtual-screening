@@ -1,0 +1,13 @@
+{
+  "fetched_at": "2026-11-24T17:38:13.857282+09:00",
+  "target_chembl_id": "CHEMBL1974",
+  "endpoint": "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+  "server_side_filters": "target_chembl_id only",
+  "total_count_reported": 20112,
+  "rows_written": 20112,
+  "chembl_db_version": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "api_status": "UP",
+  "python": "3.13.18",
+  "provenance": "ChEMBL REST API (직접 수집)"
+}

@@ -1,0 +1,10 @@
+{
+  "fingerprint": "Morgan radius=2, nBits=2048",
+  "seed": 42,
+  "evaluated_on": "val only (test untouched)",
+  "threshold_rule": "val F1 maximum",
+  "models": [
+    "LogisticRegression",
+    "RandomForest"
+  ]
+}

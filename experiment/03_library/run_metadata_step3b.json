@@ -1,0 +1,14 @@
+{
+  "n_per_scaffold": 3,
+  "selection_rule": "QED desc, tie-break chembl_id asc (mergesort, 결정적)",
+  "acyclic_policy": "keep_all",
+  "workers": 26,
+  "batch": 5000,
+  "elapsed_min": 1.6,
+  "rdkit": "2026.09.2",
+  "pandas": "3.1.0",
+  "input_parts": "data\\interim\\library_filtered_parts",
+  "output_parts": "data\\interim\\library_reduced_parts",
+  "n_in": 1521639,
+  "n_out": 823135
+}

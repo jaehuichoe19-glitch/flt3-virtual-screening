@@ -1,0 +1,8 @@
+﻿chembl_id,smiles
+CHEMBL4299170,C[C@H](CCC(=O)NCCCN(CCCNC(=O)CC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3C[C@H](O)[C@]12C)C(=O)c1ccc(CNCc2ccc(OCc3ccccc3)cc2)cc1)[C@H]1CC[C@H]2[C@@H]3[C@H](O)C[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3C[C@H](O)[C@]12C.F[PH](F)(F)(F)(F)F
+CHEMBL5089382,Cc1cnc2c(ccc3c(C)c(C)cnc32)c1C.F[PH](F)(F)(F)(F)F
+CHEMBL5086217,F[PH](F)(F)(F)(F)F.Nc1cc2cccnc2c2ncccc12
+CHEMBL5093058,Clc1ccc2ccc3cccnc3c2n1.F[PH](F)(F)(F)(F)F
+CHEMBL5828057,NN(C[Ar])C(=S)Nc1sccc1C(=O)c1ccc(Cl)cc1
+CHEMBL4080644,Cc1ccc2c(c1)-n1-c(=O)/c=c\c(=O)-n-2-c2cc(C)ccc2-1
+CHEMBL4298696,CCCCCCCCCCCCCCCCCCPCCCCCCCCCCCCCC.F[PH](F)(F)(F)(F)F

@@ -7,3 +7,5 @@ chembl_37_admet_ai_predictions.csv
 chembl_37_id_smiles.txt
 chembl_37_id_smiles.zip
 data/raw/
+
+data/interim/

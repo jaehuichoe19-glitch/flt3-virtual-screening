@@ -1,0 +1,16 @@
+﻿scaffold_smiles,n_molecules
+c1ccccc1,17317
+O=C(Nc1ccccc1)c1ccccc1,2568
+c1ccncc1,2353
+c1ccc(-c2ccccc2)cc1,1906
+c1ccc2ncccc2c1,1878
+c1ccc2[nH]ccc2c1,1842
+O=S(=O)(Nc1ccccc1)c1ccccc1,1637
+O=c1cc(-c2ccccc2)oc2ccccc12,1391
+c1ccc(COc2ccccc2)cc1,1329
+C1CCNCC1,1178
+c1ccc(Oc2ccccc2)cc1,1096
+c1ccc2ccccc2c1,1035
+c1ccc2[nH]cnc2c1,1019
+c1ccc(Cc2ccccc2)cc1,1009
+C1CCNC1,981

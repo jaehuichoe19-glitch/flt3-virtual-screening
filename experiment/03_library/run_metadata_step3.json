@@ -1,0 +1,16 @@
+{
+  "admet_csv": "C:\\Users\\DS\\딥러닝\\chembl_37_admet_ai_predictions.csv",
+  "admet_csv_bytes": 4450990596,
+  "smiles_txt": "C:\\Users\\DS\\딥러닝\\01_데이터셋\\chembl_37_id_smiles\\chembl_37_id_smiles.txt",
+  "chunk": 200000,
+  "sol_range": [
+    -13.0,
+    2.0
+  ],
+  "ro5_max_violations": 1,
+  "elapsed_min": 0.33,
+  "pandas": "3.1.0",
+  "rdkit": "2026.09.2",
+  "parts_dir": "data\\interim\\library_filtered_parts",
+  "survivors": 1521639
+}

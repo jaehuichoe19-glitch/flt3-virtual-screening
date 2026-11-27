@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """chemprop 학습 로그(metrics.csv)에서 실제 최적 에포크와 val 곡선을 확인하고 그림 저장."""
 from pathlib import Path
 import pandas as pd
@@ -7,8 +7,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RUNS = {
-    "run1 (기본 설정)": ("experiment/02_models/chemprop_run", "#c05621", "--"),
-    "run2 (조정)":      ("experiment/02_models/chemprop_run2", "#2b6cb0", "-"),
+    "run1 (default)": ("experiment/02_models/chemprop_run", "#c05621", "--"),
+    "run2 (tuned)":      ("experiment/02_models/chemprop_run2", "#2b6cb0", "-"),
 }
 FIG = Path("experiment/figures")
 OUT = Path("experiment/02_models")
@@ -66,7 +66,7 @@ for name, (root, color, ls) in RUNS.items():
     summary.append(row)
 
 ax[0].axhline(0.5624, color="#9aa5b1", ls=":", lw=1.5, label="random = 0.562")
-ax[0].set(xlabel="Epoch", ylabel="Validation PR-AUC", title="Validation PR-AUC")
+ax[0].set(xlabel="Epoch", ylabel="Validation PR-AUC", title="Validation PR-AUC (chemprop internal log, batch-averaged)")
 ax[1].set(xlabel="Epoch", ylabel="BCE loss", title="Loss")
 for a in ax:
     a.grid(alpha=0.25, lw=0.6)
@@ -84,3 +84,5 @@ if summary:
     t.to_csv(OUT / "chemprop_run_summary.csv", index=False, encoding="utf-8-sig")
     print()
     print(t.to_string(index=False))
+
+

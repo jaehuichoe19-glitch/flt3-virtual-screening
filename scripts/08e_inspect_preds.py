@@ -1,0 +1,12 @@
+﻿import pandas as pd
+p = pd.read_csv("data/interim/chemprop/val_preds2_last.csv")
+v = pd.read_csv("data/interim/chemprop/val.csv")
+print(p.head(8).to_string(index=False))
+print()
+print(p["label"].describe())
+print("고유값 개수:", p["label"].nunique())
+print("정답과 완전 동일?", bool((p["label"].to_numpy() == v["label"].to_numpy()).all()))
+print("다른 행 수:", int((p["label"].to_numpy() != v["label"].to_numpy()).sum()), "/", len(v))
+print()
+print("상위 빈도값:")
+print(p["label"].value_counts().head(8))

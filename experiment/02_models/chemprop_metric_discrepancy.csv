@@ -1,0 +1,3 @@
+﻿run,chemprop_log_prc,sklearn_prc,chemprop_log_roc,sklearn_roc,prc_diff,roc_diff
+run1 (default),0.8357,0.6727,0.8309,0.6519,0.163,0.179
+run2 (tuned),0.8907,0.7759,0.8658,0.7798,0.1148,0.086

@@ -1,0 +1,36 @@
+{
+  "model_id": "DeepChem/ChemBERTa-77M-MLM",
+  "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "resolved_commit": null,
+  "pooling": "mean over tokens with attention mask",
+  "frozen": true,
+  "trainable_head": "LogisticRegression(max_iter=5000)",
+  "scaler": "StandardScaler fit on train only",
+  "threshold_rule": "val F1 maximum",
+  "seed": 42,
+  "batch": 64,
+  "max_length": 256,
+  "embedding_dim": 384,
+  "device": "cuda",
+  "n_train": 3401,
+  "n_val": 425,
+  "n_test": 425,
+  "test_used": false,
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.24.0",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.0"
+  },
+  "metrics_val": {
+    "model": "ChemBERTa-77M-MLM (frozen) + LogisticRegression",
+    "ROC-AUC": 0.7882,
+    "PR-AUC": 0.7923,
+    "precision": 0.731,
+    "recall": 0.874,
+    "F1": 0.796,
+    "EF_5pct": 1.355,
+    "threshold": 0.3133,
+    "PR_AUC_random_baseline": 0.5624
+  }
+}

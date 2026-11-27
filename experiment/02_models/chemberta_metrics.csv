@@ -1,0 +1,2 @@
+﻿model,ROC-AUC,PR-AUC,precision,recall,F1,EF_5pct,threshold,PR_AUC_random_baseline
+ChemBERTa-77M-MLM (frozen) + LogisticRegression,0.7882,0.7923,0.731,0.874,0.796,1.355,0.3133,0.5624

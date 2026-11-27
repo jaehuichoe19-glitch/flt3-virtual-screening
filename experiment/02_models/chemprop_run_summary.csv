@@ -1,0 +1,3 @@
+﻿run,n_rows,best_epoch,best_val_prc,last_epoch,best_val_roc
+run1 (기본 설정),33,10.0,0.8357,10.0,0.8309
+run2 (조정),127,23.0,0.8907,30.0,0.8658

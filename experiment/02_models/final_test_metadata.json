@@ -1,0 +1,19 @@
+{
+  "fingerprint": "Morgan radius=2, nBits=2048",
+  "seed": 42,
+  "trained_on": "train split only",
+  "threshold_rule": "val F1 maximum, applied unchanged to test",
+  "thresholds": {
+    "Morgan+LogisticRegression": 0.064,
+    "Morgan+RandomForest": 0.4271
+  },
+  "test_opened_once": true,
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "rdkit": "2026.09.2",
+    "joblib": "1.6.0"
+  }
+}

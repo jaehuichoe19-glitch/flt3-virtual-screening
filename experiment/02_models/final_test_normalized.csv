@@ -1,0 +1,5 @@
+model,PR_AUC_val,PR_AUC_over_random_val,PR_AUC_test,PR_AUC_over_random_test
+Morgan+RF,0.898,1.5967,0.9124,1.4688
+Morgan+LR,0.8773,1.5599,0.8746,1.4079
+ChemBERTa+LR,0.7923,1.4088,0.8654,1.3931
+Chemprop GNN,0.6727,1.1961,0.7051,1.1351

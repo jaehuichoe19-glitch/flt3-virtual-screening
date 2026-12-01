@@ -1,0 +1,25 @@
+{
+  "source_pdb": "4XUF",
+  "resolution_angstrom": 3.2,
+  "chain_used": "A",
+  "ligand_code": "P30",
+  "ligand_name_from_hetnam": "quizartinib (AC220)",
+  "receptor_atoms": 2152,
+  "ligand_atoms": 40,
+  "ligand_elements": {
+    "N": 6,
+    "C": 29,
+    "O": 4,
+    "S": 1
+  },
+  "ligand_center_xyz": [
+    21.305,
+    17.631,
+    -12.78
+  ],
+  "ligand_extent_xyz": [
+    13.987,
+    9.479,
+    18.346
+  ]
+}

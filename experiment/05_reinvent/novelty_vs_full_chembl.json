@@ -1,0 +1,14 @@
+{
+  "chembl_rows_read": 2897819,
+  "chembl_parse_fail": 15,
+  "gen_unique_smiles": 31215,
+  "gen_unique_scaffolds": 26774,
+  "overlap_smiles": 23,
+  "overlap_scaffolds": 1721,
+  "novel_smiles": 31192,
+  "novel_smiles_frac": 0.9992631747557265,
+  "novel_scaffolds": 25053,
+  "novel_scaffolds_frac": 0.9357212220811235,
+  "reference": "chembl_37_id_smiles.txt",
+  "elapsed_min": 2.34
+}

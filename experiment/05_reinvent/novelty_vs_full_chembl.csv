@@ -1,0 +1,2 @@
+﻿chembl_rows_read,chembl_parse_fail,gen_unique_smiles,gen_unique_scaffolds,overlap_smiles,overlap_scaffolds,novel_smiles,novel_smiles_frac,novel_scaffolds,novel_scaffolds_frac,reference,elapsed_min
+2897819,15,31215,26774,23,1721,31192,0.9992631747557265,25053,0.9357212220811235,chembl_37_id_smiles.txt,2.34

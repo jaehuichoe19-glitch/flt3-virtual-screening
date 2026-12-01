@@ -1,0 +1,2 @@
+﻿generated_rows,valid_molecules,rdkit_parse_fail,unique_canonical_smiles,unique_murcko_scaffolds,library_rows,library_unique_scaffolds,novel_smiles,novel_smiles_frac,novel_scaffolds,novel_scaffolds_frac,scaffold_method_agreement
+32000,31654,346,31215,26773,823135,541613,31206,0.9997116770783278,25186,0.9407238635939192,1.0

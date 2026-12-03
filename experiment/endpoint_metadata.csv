@@ -1,0 +1,14 @@
+﻿endpoint,단위·척도,양성/방향,모델,출처
+rf_score,확률 0~1,높을수록 활성,"Morgan FP(r=2,2048) + RandomForest","자체 학습 (train 3,401개). test ROC-AUC 0.8631"
+cnn_affinity,pKd 유사 척도,높을수록 결합 강함,GNINA CNN,자체 실행 gnina v1.3.3 master:6fe1ce2
+cnn_pose,0~1,높을수록 자세 신뢰,GNINA CNN pose score,자체 실행 gnina v1.3.3
+affinity,kcal/mol,낮을수록 결합 강함,Vina 계열 점수,자체 실행 gnina v1.3.3
+nn_tanimoto,0~1,높을수록 학습 데이터와 유사,"Morgan FP(r=2,2048) Tanimoto","자체 계산. 학습 활성 1,752개 기준"
+hERG,확률 0~1,양성 = 심장독성 위험,ADMET-AI,자체 실행 admet_ai 2.0.1
+DILI,확률 0~1,양성 = 간독성,ADMET-AI,자체 실행 admet_ai 2.0.1
+AMES,확률 0~1,양성 = 변이원성,ADMET-AI,자체 실행 admet_ai 2.0.1
+Caco2_Wang,log(cm/s) 회귀,높을수록 흡수 양호,ADMET-AI,자체 실행 admet_ai 2.0.1
+Solubility_AqSolDB,logS 회귀,높을수록 용해도 양호,ADMET-AI,자체 실행 admet_ai 2.0.1. 범위 이탈 413건 NA 처리
+QED,0~1,높을수록 약물유사,RDKit QED,admet_ai 내부 계산
+ClinTox,확률 0~1,방향 미확인 — 필터에 쓰지 않음,ADMET-AI,분포만 기록 (중앙값 0.188)
+BBB_Martins,확률 0~1,"뇌 투과 — AML은 요건 아님, 미사용",ADMET-AI,미사용

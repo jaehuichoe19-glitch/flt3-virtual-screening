@@ -1,0 +1,24 @@
+﻿단계,조건,잔존수,비고
+1단계 데이터,ChEMBL CHEMBL1974 활성 raw,20112,행 기준
+1단계 데이터,IC50/Ki + '=' + nM + assay B/F + pchembl,5745,행 기준
+1단계 데이터,분자 단위 집계(중앙값),4251,active 2255 / inactive 1996
+1단계 데이터,scaffold split train,3401,
+1단계 데이터,scaffold split val,425,
+1단계 데이터,scaffold split test,425,split 간 공유 scaffold 0
+3단계 라이브러리,배포 SMILES 전량,2897819,"ADMET CSV는 2,897,818 (1개 누락)"
+3단계 라이브러리,전체 결측 제외,2897803,결측 15행
+3단계 라이브러리,Ro5 위반 <= 1,2502040,4 - Lipinski 변환
+3단계 라이브러리,PAINS 경고 제외,2365127,
+3단계 라이브러리,BRENK 경고 제외,1521639,가장 센 필터
+3단계 라이브러리,골격당 대표 최대 3개,823135,"QED 내림차순, 동점 ID 오름차순"
+4단계 스크리닝,RF 점수 계산 완료,823135,"Morgan+RF, test ROC-AUC 0.8631"
+4단계 ADMET A,hERG<0.5 DILI<0.5 AMES<0.5 QED>=0.5 Caco2>-5.5 Sol>-6.0,24826,
+4단계 ADMET B,"hERG/DILI/AMES pct<=50, QED pct>=50",5555,승인약물 백분위
+4단계 ADMET,A 교집합 B,4689,
+4단계 적용범위,최근접 Tanimoto >= 0.35,39,학습 활성 1752개 기준
+5단계 생성,REINVENT 생성,32000,500스텝 x batch 64
+5단계 생성,유효 + 중복 제거,31215,"유효 31,647 중 고유"
+5단계 생성,ADMET A 교집합 B,1194,ChEMBL과 동일 기준
+5단계 생성,적용 범위 >= 0.35,42,
+6단계 도킹,도킹 수행 분자,81,ChEMBL 39 + 생성 42 (+기준물질 1)
+6단계 도킹,기준물질 초과 후보,0,REF_AC220 CNN affinity 8.517

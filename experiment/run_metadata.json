@@ -1,0 +1,68 @@
+{
+  "생성일시": "2026-12-03T15:26:01",
+  "git_commit": "90b7ae6c919801f78b363eaff494fdb8432e5615",
+  "실행환경": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.18",
+    "conda_env": "flt3",
+    "gpu": "NVIDIA GeForce RTX 4060 (8GB)",
+    "cpu_cores": 28
+  },
+  "패키지": {
+    "rdkit": "2026.9.2",
+    "pandas": "3.1.0",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "chemprop": "2.3.1",
+    "transformers": "5.24.0",
+    "admet-ai": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "별도환경_reinvent4": {
+    "reinvent": "4.8.24",
+    "torch": "2.12.0+cu126",
+    "비고": "REINVENT는 flt3가 아닌 reinvent4 환경에서 실행"
+  },
+  "외부도구": {
+    "gnina": "gnina/gnina:v1.3.3 (image 9da3dc61eef2), gnina v1.3.3 master:6fe1ce2",
+    "docker": "Engine 29.7.2"
+  },
+  "모델_식별자": {
+    "ChemBERTa": "DeepChem/ChemBERTa-77M-MLM @ ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+    "활성모델": "data/models/morgan_rf_train.joblib (train 3,401개로 학습)",
+    "REINVENT prior": "reinvent_pubchem.prior (22.4MB)"
+  },
+  "입력데이터": {
+    "ChEMBL_target": "CHEMBL1974 (FLT3)",
+    "ChEMBL_release": "ChEMBL_37 (2026-05-01), 고유 화합물 2,921,148",
+    "배포_SMILES": {
+      "경로": "C:\\Users\\DS\\딥러닝\\01_데이터셋\\chembl_37_id_smiles\\chembl_37_id_smiles.txt",
+      "화합물수": 2897819
+    },
+    "ADMET_사전계산": {
+      "경로": "C:\\Users\\DS\\딥러닝\\chembl_37_admet_ai_predictions.csv",
+      "행수": 2897818,
+      "출처": "자체 실행 (admet_ai 2.0.1, Python 3.12, 2026-11-10~21, 중단 후 병렬 재개)",
+      "주의": "저장소에 포함하지 않음 (4.45GB)"
+    },
+    "단백질구조": "RCSB PDB 4XUF (3.20 A, FLT3 + quizartinib/P30), A 사슬 사용"
+  },
+  "주요_실행명령": {
+    "REINVENT": "reinvent -s 42 -l experiment/05_reinvent/reinvent_rl.log configs/reinvent_rl.toml",
+    "재도킹검증": "docker run --rm --gpus all -v <repo>:/work gnina/gnina:v1.3.3 gnina -r receptor_A.pdb -l ligand_A.pdb --autobox_ligand ligand_A.pdb --seed 42 --exhaustiveness 16",
+    "후보도킹": "위와 동일, -l candidates.sdf / generated_candidates.sdf, --num_modes 5"
+  },
+  "검증": {
+    "재도킹_RMSD": 1.813,
+    "재도킹_판정": "통과 (< 2.0 A)",
+    "결정성검증": "shortlist 재실행 결과 4,689행 완전 동일",
+    "필터재현": "ADMET 13단계 개수 전부 일치"
+  },
+  "난수시드": {
+    "split": 42,
+    "REINVENT": 42,
+    "3D생성": 42,
+    "도킹": 42
+  }
+}

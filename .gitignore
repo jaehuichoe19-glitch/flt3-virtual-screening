@@ -9,3 +9,7 @@ chembl_37_id_smiles.zip
 data/raw/
 
 data/interim/
+
+_scratch/
+__pycache__/
+~$*

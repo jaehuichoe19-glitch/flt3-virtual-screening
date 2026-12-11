@@ -302,6 +302,10 @@ def build(content_path, out_path=OUT_PATH):
 
     for sec in data.get("sections", []):
         heading = doc.add_paragraph(style="Heading 1")
+        # 스타일에만 걸면 렌더러에 따라 무시된다. 문단에 직접 건다.
+        heading.paragraph_format.keep_with_next = True
+        heading.paragraph_format.keep_together = True
+        heading.paragraph_format.page_break_before = False
         _set_font(heading.add_run("%s. %s" % (sec.get("num", "?"), sec.get("title", ""))),
                   HEADING_PT, bold=True)
 

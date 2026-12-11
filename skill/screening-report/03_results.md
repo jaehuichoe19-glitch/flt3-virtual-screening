@@ -165,7 +165,7 @@ hERG·DILI 필터는 저지용성을 요구하므로, 안전성 기준을 걸면
 
 ```
 500스텝 × batch 64 = 32,000개 생성, 약 12분, GPU 최대 876MB, seed 42
-유효(SMILES_state=1)        31,647 (98.9%)   RDKit 파싱 실패 346 = state 0과 일치
+유효(SMILES_state=1)        31,654 (98.9%)   RDKit 파싱 실패 346 = state 0과 일치 (32,000 - 346 = 31,654)
 고유 canonical SMILES       31,215 (유효의 98.6%)  → mode collapse 없음
 고유 고리형 골격            26,773종
 종합 점수 중앙값            step 1  0.0824 → step 500  0.8585

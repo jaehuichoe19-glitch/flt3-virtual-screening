@@ -371,6 +371,10 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
     print("저장 전 자가 점검")
     print("=" * 64)
     print("")
+    print("아래 글자수는 본문 문단만 센 값이다.")
+    print("표 내용, 그림·표 캡션, 절 제목, 목차는 이미 제외돼 있다.")
+    print("직접 세지 말고 이 숫자만 믿는다.")
+    print("")
     print("%-4s %-28s %8s %8s  %s" % ("절", "제목", "글자수", "상한", "판정"))
     print("-" * 64)
 

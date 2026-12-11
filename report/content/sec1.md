@@ -7,7 +7,7 @@ FLT3는 사이토카인 FLT3LG의 세포 표면 수용체로 작용하는 티로
 
 @table
 타겟 정보와 구조 근거
-@widths 4.0 7.5 3.5
+@widths 4.2 8.4 4.0
 | 항목 | 값 | 출처 |
 | 단백질 이름 | Receptor-type tyrosine-protein kinase FLT3 | UniProt P36888 |
 | 유전자 | FLT3 (별칭 CD135, FLK2, STK1) | UniProt P36888 |

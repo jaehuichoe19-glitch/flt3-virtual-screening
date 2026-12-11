@@ -271,6 +271,15 @@ def _add_table(doc, number, header, rows, caption, widths, problems):
             _set_font(para.add_run(value), TABLE_PT)
 
     if widths and len(widths) == ncol:
+        # 워드는 기본적으로 열 너비를 자동 재계산한다. 고정 배치로 바꿔야
+        # 지정한 너비가 지켜진다.
+        table.autofit = False
+        tbl_pr = table._tbl.tblPr
+        layout = OxmlElement("w:tblLayout")
+        layout.set(qn("w:type"), "fixed")
+        tbl_pr.append(layout)
+        for i, w in enumerate(widths):
+            table.columns[i].width = Cm(float(w))
         for row in table.rows:
             for i, w in enumerate(widths):
                 row.cells[i].width = Cm(float(w))

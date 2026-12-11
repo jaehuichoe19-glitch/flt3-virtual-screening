@@ -9,7 +9,7 @@ Chemprop GNN 기본 설정은 예측 확률 범위가 0.4703~0.5213(폭 5%)에 �
 
 @table
 모델 4종 검증·시험 성능 비교 (동일 코드 sklearn으로 재계산)
-@widths 4.5 2.0 2.0 2.0 2.0 1.5 1.5
+@widths 5.0 2.1 2.1 2.1 2.1 1.9 1.9
 | 모델 | val ROC-AUC | val PR-AUC | test ROC-AUC | test PR-AUC | 정밀도 | 재현율 |
 | Morgan FP + RandomForest | 0.8756 | 0.8980 | 0.8631 | 0.9124 | 0.810 | 0.837 |
 | Morgan FP + LogisticRegression | 0.8496 | 0.8773 | 0.8268 | 0.8746 | 0.707 | 0.939 |

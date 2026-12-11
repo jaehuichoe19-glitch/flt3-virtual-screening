@@ -16,70 +16,61 @@
 이 규칙이 있는 이유: 매번 조판 코드를 새로 쓰면 생성에 수십 분~수 시간이 걸리고
 중간에 잘려 실패하며, 돌릴 때마다 레이아웃이 달라져 재현되지 않는다.
 
-## 2. 본문 파일 — 절마다 하나
+## 2. 입력 방식 — 새 보고서는 JSON 하나
 
-```
-report/content/title.md   제목과 부제
-report/content/sec1.md    1절
-report/content/sec2.md    2절
-   ...
-report/content/sec9.md    9절
-```
+새 보고서는 `report/report_content.json` 하나를 사용한다. 이 방식은 모델의
+파일 쓰기와 중단 지점을 줄이고 `build_report.py`의 JSON 입력 형식을 그대로
+사용한다. 기존 `report/content/sec*.md` 형식은 호환·감사용으로만 유지한다.
 
-**한 번에 한 파일만 고친다.** 파일이 작아서 빠르고, 하나가 잘못돼도 그 파일만
-고치면 된다.
+JSON 검증 실패 시에는 지적된 절의 `blocks`만 고친다. 전체 JSON을 다시 쓰지 않는다.
 
 ### 새로 쓸 때와 고칠 때
 
 | 받은 지시 | 할 일 |
 |---|---|
-| "보고서를 작성하라" 등 전체 요구 | **9개 파일을 새로 쓴다.** 폴더에 파일이 남아 있어도 이전 실행 결과이므로 근거로 쓰지 않는다. 내용은 `01_context.md`~`03_results.md`에서 가져온다 |
-| "sec7.md에서 826자를 줄여라" 등 특정 파일 지목 | **그 파일만 고친다.** 나머지는 건드리지 않는다 |
+| "보고서를 작성하라" 등 전체 요구 | **`report/report_content.json`을 새로 쓴다.** 내용은 `01_context.md`~`03_results.md`에서 가져온다 |
+| 특정 절의 글자 수를 줄이라는 점검 결과 | **해당 절의 `p` 블록만 고친다.** 나머지는 건드리지 않는다 |
 
-## 3. 파일 형식
+## 3. JSON 형식
 
-```
-# 7. 도킹과 최종 후보
-limit: 700
-
-본문 문단이다. 빈 줄로 문단을 나눈다.
-
-또 다른 본문 문단이다.
-
-@fig fig10_final_ranking.png
-그림 캡션 한 줄.
-
-@table
-표 캡션 한 줄.
-@widths 2.2 3.4 2.4
-| 종합 순위 | 분자 | 출처 |
-| 1 | CHEMBL498947 | ChEMBL |
-| 2 | G20807 | REINVENT |
+```json
+{"title":"FLT3 표적 가상 스크리닝 보고서", "subtitle":[], "sections":[
+ {"num":7, "title":"도킹과 최종 후보", "limit":700, "blocks":[
+  {"type":"p", "text":"본문 문단이다."},
+  {"type":"figure", "file":"fig10_final_ranking.png", "caption":"캡션"},
+  {"type":"table", "caption":"캡션", "header":["항목","값"],
+   "rows":[["a","b"]], "widths":[4.0,6.0]}
+ ]}
+]}
 ```
 
 | 줄 | 뜻 |
 |---|---|
-| `# 번호. 제목` | 첫 줄. SKILL.md 4절 표와 같게 쓴다 |
-| `limit: 숫자` | 둘째 줄. 그 절의 본문 상한 |
-| 그냥 글 | 본문 문단. 빈 줄로 나눈다. 글자 수는 이것만 센다 |
-| `@fig 파일이름` | 다음 줄이 캡션. 파일은 `experiment/figures/` 안의 이름만 |
-| `@table` | 다음 줄이 캡션, `@widths`(cm, 선택), 파이프로 시작하는 첫 줄이 머리글 |
+| `type: p` | 본문 문단. 글자 수는 `text`만 센다 |
+| `type: figure` | `file`은 `experiment/figures/` 안의 파일 이름 |
+| `type: table` | `header`, `rows`, `caption`, 선택적 `widths`를 포함한다 |
 
-마크다운이라 따옴표·쉼표·괄호 때문에 깨지지 않는다. JSON처럼 문법 오류로
-전체가 못 읽히는 일이 없다.
+JSON 문법 오류가 나면 해당 JSON만 고친다. 표·그림 번호는 조판 엔진이 자동으로 붙인다.
 
 ## 4. 실행
 
 ```
-python skill/screening-report/build_report.py report/content
+python skill/screening-report/validate_report.py report/report_content.json
+python skill/screening-report/build_report.py report/report_content.json
 ```
 
 출력된 자가 점검표를 본다.
 
 - **통과**면 끝이다. `report/FLT3_virtual_screening_report.docx`가 저장된다.
-- **실패**면 화면이 **"어느 파일에서 몇 자를 줄여라"를 한 가지만** 알려준다.
-  그 파일만 고치고 **다시 실행한다.** 사용자에게 묻지 않는다.
-  통과할 때까지 반복한다. 한 번에 한 파일씩이므로 금방 끝난다.
+- **실패**면 검증기 또는 자가 점검이 지목한 절의 `p` 블록만 고치고
+  다시 실행한다. 사용자에게 묻지 않는다.
+  통과할 때까지 반복한다. 전체 JSON을 처음부터 다시 쓰지 않는다.
+
+### 4-0. 시간 제한
+
+이 단계는 최대 2회만 실행한다. 첫 실행이 통과하면 즉시 종료한다. 실패하면
+가장 큰 초과 절의 `p` 블록만 한 번 줄인 뒤 두 번째 실행한다. 두 번째 실행도
+실패하면 더 고치지 않고 현재 산출물과 실패 사유를 최종 응답에 표시한다.
 
 ## 4-1. 점검표의 숫자가 유일한 기준이다
 
@@ -87,8 +78,13 @@ python skill/screening-report/build_report.py report/content
 - 표 내용, 그림·표 캡션, 절 제목, 목차는 **이미 제외돼 있다.**
   직접 세면 이것들이 섞여 들어가 훨씬 큰 숫자가 나온다. 그 숫자는 틀린 것이다.
 - **`content_io.py`와 `build_report.py`를 고치지 않는다.** 고정 자산이다.
-  숫자가 이상해 보여도 파서를 의심하지 말고, 점검표가 지목한 파일의 본문을 줄인다.
-- 본문 파일에 빈 줄을 넣거나 표 형식을 바꾸지 않는다. 지금 형식이 맞다.
+  숫자가 이상해 보여도 파서를 의심하지 말고, 점검표가 지목한 JSON 절의 본문을 줄인다.
+
+## 4-2. 실패 시 종료 규칙
+
+검증 또는 자가 점검 실패 후 수정은 한 번만 허용한다. 두 번째 실행이 실패하면
+`통과할 때까지 반복`하지 않고, 현재 생성된 파일·실패 항목·검산 결과를 그대로
+최종 응답에 표시한다. 이 규칙이 아래의 일반적인 수정 설명보다 우선한다.
 
 ## 5. 줄일 때
 

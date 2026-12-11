@@ -1,0 +1,133 @@
+# -*- coding: utf-8 -*-
+"""Validate the single JSON input used by the report-writing skill.
+
+This is deliberately a lightweight preflight check.  It catches omissions before
+python-docx runs, so the writing model only has to repair the affected section.
+It never reads the large screening CSV files.
+"""
+
+import json
+import os
+import sys
+
+
+LIMITS = {1: 500, 2: 700, 3: 600, 4: 500, 5: 500,
+          6: 500, 7: 700, 8: 400, 9: 200}
+
+FIGURES = {
+    "fig01_pchembl_dist.png", "fig02_scaffold_and_split.png",
+    "fig03_baseline_val.png", "fig04_val_model_comparison.png",
+    "fig05_chemprop_training.png", "fig06_final_test.png",
+    "fig07_screening.png", "fig08_reinvent.png", "fig09_domain.png",
+    "fig10_final_ranking.png", "fig11_structures.png",
+}
+
+
+def fail(messages):
+    for message in messages:
+        print("오류: " + message)
+    return 1
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("사용법: python validate_report.py report/report_content.json")
+        return 2
+
+    path = sys.argv[1]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as exc:
+        return fail(["JSON을 읽을 수 없음: %s" % exc])
+
+    errors = []
+    sections = data.get("sections") if isinstance(data, dict) else None
+    if not isinstance(sections, list):
+        return fail(["sections 배열이 없다."])
+
+    by_num = {}
+    used_figures = []
+    table_count = 0
+    for section in sections:
+        if not isinstance(section, dict):
+            errors.append("절 항목이 객체가 아니다.")
+            continue
+        num = section.get("num")
+        if num in by_num:
+            errors.append("%s절이 중복됐다." % num)
+        by_num[num] = section
+        blocks = section.get("blocks", [])
+        if not isinstance(blocks, list):
+            errors.append("%s절 blocks가 배열이 아니다." % num)
+            continue
+        chars = 0
+        for block in blocks:
+            if not isinstance(block, dict):
+                errors.append("%s절에 잘못된 블록이 있다." % num)
+                continue
+            kind = block.get("type")
+            if kind == "p":
+                text = block.get("text")
+                if not isinstance(text, str) or not text.strip():
+                    errors.append("%s절의 본문 블록이 비어 있다." % num)
+                else:
+                    chars += len(text)
+            elif kind == "figure":
+                filename = block.get("file")
+                used_figures.append(filename)
+                if filename not in FIGURES:
+                    errors.append("허용되지 않은 그림 파일: %r" % filename)
+                if not block.get("caption"):
+                    errors.append("%s절 그림 캡션이 비어 있다." % num)
+            elif kind == "table":
+                table_count += 1
+                if not block.get("header") or not isinstance(block.get("rows"), list):
+                    errors.append("%s절 표의 header/rows가 없다." % num)
+                if not block.get("caption"):
+                    errors.append("%s절 표 캡션이 비어 있다." % num)
+            else:
+                errors.append("%s절에 알 수 없는 블록 종류: %r" % (num, kind))
+        if num in LIMITS and chars > LIMITS[num]:
+            errors.append("%s절 본문이 %d자 초과했다 (%d/%d)." %
+                          (num, chars - LIMITS[num], chars, LIMITS[num]))
+
+    for num in range(1, 10):
+        if num not in by_num:
+            errors.append("%s절이 없다." % num)
+        elif by_num[num].get("limit") != LIMITS[num]:
+            errors.append("%s절 limit은 %d이어야 한다." % (num, LIMITS[num]))
+
+    if len(used_figures) != 11 or set(used_figures) != FIGURES:
+        missing = sorted(FIGURES - set(used_figures))
+        duplicate = sorted(x for x in set(used_figures) if used_figures.count(x) > 1)
+        if missing:
+            errors.append("누락된 그림: %s" % ", ".join(missing))
+        if duplicate:
+            errors.append("중복된 그림: %s" % ", ".join(duplicate))
+    if table_count != 5:
+        errors.append("표는 5개여야 한다 (현재 %d개)." % table_count)
+
+    # These terms make accidental omission of the required limitations visible.
+    sec8_text = " ".join(
+        b.get("text", "") for b in by_num.get(8, {}).get("blocks", [])
+        if isinstance(b, dict) and b.get("type") == "p"
+    )
+    for term in ("실험", "결측", "적용 범위", "독립적인 증거", "4XUF"):
+        if term not in sec8_text:
+            errors.append("8절에 필수 한계 내용이 없다: %s" % term)
+
+    if errors:
+        return fail(errors)
+
+    total = sum(
+        len(b.get("text", ""))
+        for s in sections for b in s.get("blocks", [])
+        if isinstance(b, dict) and b.get("type") == "p"
+    )
+    print("보고서 입력 검증 통과: 9절, 그림 11개, 표 5개, 본문 %d자" % total)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

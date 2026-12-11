@@ -425,9 +425,9 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
             worst = max(over, key=lambda c: c["chars"] - c["limit"])
             print("")
             print("다음 한 가지만 한다:")
-            print("  report/content/sec%s.md 를 열어 본문에서 %d자를 줄인다."
+            print("  report/report_content.json 의 %s절 p 블록에서 %d자를 줄인다."
                   % (worst["num"], worst["chars"] - worst["limit"]))
-            print("  다른 절 파일은 건드리지 않는다. 고친 뒤 이 명령을 다시 실행한다.")
+            print("  다른 절은 건드리지 않는다. 고친 뒤 이 명령을 다시 실행한다.")
             print("")
             print("줄이는 방법: (a) 앞 절에서 이미 말한 내용이 담긴 문장을 통째로 삭제")
             print("             (b) 수치가 나열된 문장은 표로 옮기고 본문에는 결론만")

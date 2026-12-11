@@ -10,45 +10,37 @@ description: FLT3 저해제 virtual screening 기말 보고서를 작성하거�
 
 ## 0. 작업 순서
 
-1. 아래 **1절 검산 규칙**을 먼저 수행한다. 통과하지 못하면 보고서를 쓰지 않는다.
+1. 아래 **1절 검산**을 먼저 수행한다. 통과하지 못하면 보고서를 쓰지 않는다.
 2. `01_context.md` ~ `06_build.md`를 읽는다.
 3. **4절 보고서 구조**의 절 순서와 글자 수 상한을 지켜 본문 내용을 정한다.
-4. 본문을 `report/report_content.json`에 쓴다. 구조는 `06_build.md` 3절.
+4. 본문을 `report/content/sec1.md` ~ `sec9.md`에 쓴다. 형식은 `06_build.md` 3절.
+   **절마다 파일 하나다. 한 번에 한 파일만 다룬다.**
 5. 아래를 실행한다. **조판 코드를 직접 쓰지 않는다.**
 
 ```
-python skill/screening-report/build_report.py report/report_content.json
+python skill/screening-report/build_report.py report/content
 ```
 
-6. 출력된 자가 점검표에서 초과한 절이 있으면 **JSON의 본문만 줄이고 5번을
-   다시 실행한다.** 사용자에게 묻지 않는다. 통과할 때까지 반복한다.
+6. 점검에 실패하면 화면이 **"어느 파일에서 몇 자를 줄여라"를 한 가지만**
+   알려준다. 그 파일만 고치고 5번을 다시 실행한다. 사용자에게 묻지 않는다.
+   통과할 때까지 반복한다.
 7. 통과한 뒤 파일명·쪽수·핵심 수치를 다시 확인해 보고한다.
 
-## 1. 검산 규칙 (보고서 작성 전 필수)
+## 1. 검산 (보고서 작성 전 필수)
 
-다음 파일을 **직접 읽고** 값을 확인한다. 읽지 않고 작성하지 않는다.
+아래 한 줄을 실행하고 **출력을 그대로 보고한다.** 0.4초면 끝난다.
 
-| 파일 | 확인할 것 |
-|---|---|
-| `experiment/counts.csv` | 단계별 잔존 수 23행 |
-| `experiment/audit.csv` | 행 수 **82** (= 최종 후보 81 + 기준물질 REF_AC220 1) |
-| `experiment/endpoint_metadata.csv` | endpoint 13개의 단위·방향·출처 |
-| `experiment/failures.csv` | 실패·결측 8항목 |
-| `experiment/run_metadata.json` | 패키지 버전, 모델 식별자, 난수 시드 |
-| `experiment/06_docking/final_candidates.csv` | 종합 순위 |
+```
+python skill/screening-report/verify.py
+```
 
-**대조 검사**
+이 스크립트가 8개 항목(파일별 행 수 4개, run_metadata, 대조 검사 3개)을 모두
+확인하고 최종 후보 상위 3개 ID를 출력한다. 종료 코드가 0이 아니면 **보고서를
+쓰지 말고** 어긋난 항목을 보고한다.
 
-- `counts.csv`의 "6단계 도킹 / 도킹 수행 분자" 값(81)과
-  `audit.csv`의 REF_AC220 제외 행 수(81)가 **일치해야 한다**.
-- `counts.csv`의 "4단계 ADMET / A 교집합 B"(4,689)와
-  `experiment/04_screening/shortlist_both_full.csv` 행 수가 일치해야 한다.
-- `counts.csv`의 "5단계 생성 / ADMET A 교집합 B"(1,194)와
-  `experiment/05_reinvent/generated_admet_all.csv`의 `pass_both` 참 개수가
-  일치해야 한다.
-- 최종 후보 상위 3개의 ID를 출력한다.
-
-**불일치하면 보고서를 쓰지 말고 어느 파일의 어느 값이 어긋나는지 보고한다.**
+**CSV를 직접 읽지 않는다.** 특히 `experiment/05_reinvent/generated_admet_all.csv`는
+31,215행 × 108열이라 읽으면 작업이 끝나지 않는다. 필요한 값은 전부 `verify.py`가
+출력한다. 다른 수치가 필요하면 `03_results.md`에서 찾는다.
 
 ## 2. 중단 조건
 
@@ -126,7 +118,9 @@ python skill/screening-report/build_report.py report/report_content.json
 | `04_figures.md` | 그림 11개·표 5개 목록과 배치 규칙 |
 | `05_style.md` | 문체·분량·금지 표현 |
 | `06_build.md` | **보고서 생성 방법과 JSON 구조** |
+| `verify.py` | 검산 스크립트 (고정 자산, 수정하지 않는다) |
 | `build_report.py` | 조판 엔진 (고정 자산, 수정하지 않는다) |
+| `content_io.py` | 본문 파일 파서 (고정 자산, 수정하지 않는다) |
 
 ## 8. 최종 작성 모델
 
@@ -134,6 +128,6 @@ python skill/screening-report/build_report.py report/report_content.json
 저장 위치는 `build_report.py`가 `report/FLT3_virtual_screening_report.docx`로
 고정한다. 저장 후 쪽수와 핵심 수치를 다시 확인해 보고한다.
 
-**문체나 내용 수정이 필요하면 보고서 본문을 직접 고치지 않는다.**
-이 지침 파일 또는 `report_content.json`을 고친 뒤 재생성한다.
+**완성된 DOCX를 직접 고치지 않는다.**
+`report/content/sec*.md`를 고친 뒤 재생성한다.
 문체·규칙 변경은 반드시 지침 파일 쪽을 고친다.

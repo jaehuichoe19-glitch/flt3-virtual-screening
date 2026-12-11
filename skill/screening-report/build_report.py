@@ -43,6 +43,8 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -287,9 +289,17 @@ def _add_table(doc, number, header, rows, caption, widths, problems):
 
 # ───────────────────────────── 본체 ─────────────────────────────
 
-def build(content_path, out_path=OUT_PATH):
+def _load_content(content_path):
+    """폴더면 sec*.md 를, 파일이면 JSON 을 읽는다."""
+    if os.path.isdir(content_path):
+        import content_io
+        return content_io.load_dir(content_path)
     with open(content_path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
+        return json.load(fh)
+
+
+def build(content_path, out_path=OUT_PATH):
+    data = _load_content(content_path)
 
     problems = []
     doc = _setup_document()
@@ -374,8 +384,9 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
         title = c["title"]
         if len(title) > 26:
             title = title[:25] + "…"
+        verdict = "OK" if ok else "%d자 줄여야 함" % (c["chars"] - c["limit"])
         print("%-4s %-28s %8d %8d  %s"
-              % (c["num"], title, c["chars"], c["limit"], "OK" if ok else "초과"))
+              % (c["num"], title, c["chars"], c["limit"], verdict))
 
     print("-" * 64)
     total_ok = total <= TOTAL_LIMIT
@@ -396,11 +407,20 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
     failed = bool(problems) or bool(over) or not total_ok
     if failed:
         print("")
-        print("점검 실패. 위 '초과' 절의 본문을 줄이고 다시 실행한다.")
-        print("줄이는 방법: (a) 앞 절에서 이미 말한 내용 삭제")
-        print("             (b) 수치 나열은 표로 옮기고 본문에는 결론만")
-        print("             (c) 수식어와 접속 표현 삭제")
-        print("단어를 다른 표기로 바꾸지 말 것. 숫자는 03_results.md 그대로.")
+        print("점검 실패.")
+        if over:
+            worst = max(over, key=lambda c: c["chars"] - c["limit"])
+            print("")
+            print("다음 한 가지만 한다:")
+            print("  report/content/sec%s.md 를 열어 본문에서 %d자를 줄인다."
+                  % (worst["num"], worst["chars"] - worst["limit"]))
+            print("  다른 절 파일은 건드리지 않는다. 고친 뒤 이 명령을 다시 실행한다.")
+            print("")
+            print("줄이는 방법: (a) 앞 절에서 이미 말한 내용이 담긴 문장을 통째로 삭제")
+            print("             (b) 수치가 나열된 문장은 표로 옮기고 본문에는 결론만")
+            print("             (c) 수식어와 접속 표현 삭제")
+            print("문장을 새로 쓰지 말고 있는 문장을 지운다. 새로 쓰면 더 길어진다.")
+            print("단어를 다른 표기로 바꾸지 말 것. 숫자는 03_results.md 그대로.")
     else:
         print("")
         print("점검 통과.")
@@ -416,7 +436,15 @@ def main():
     if not os.path.exists(content_path):
         print("내용 파일을 찾을 수 없음: %s" % content_path)
         return 2
-    counts, fig_no, tbl_no, problems = build(content_path, out_path)
+    try:
+        counts, fig_no, tbl_no, problems = build(content_path, out_path)
+    except Exception as exc:
+        print("")
+        print("내용 파일을 읽지 못했다:")
+        print("  %s" % exc)
+        print("")
+        print("해당 파일만 고치면 된다. 다른 절 파일은 건드리지 않는다.")
+        return 2
     return report_selfcheck(counts, fig_no, tbl_no, problems, out_path)
 
 

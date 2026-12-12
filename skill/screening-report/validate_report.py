@@ -113,9 +113,25 @@ def main():
         b.get("text", "") for b in by_num.get(8, {}).get("blocks", [])
         if isinstance(b, dict) and b.get("type") == "p"
     )
-    for term in ("실험", "결측", "적용 범위", "독립적인 증거", "4XUF"):
-        if term not in sec8_text:
-            errors.append("8절에 필수 한계 내용이 없다: %s" % term)
+    # 같은 내용을 다르게 쓸 수 있으므로 표현을 하나로 고정하지 않는다.
+    required = (
+        ("예측 점수는 실험으로 검증된 값이 아니라는 서술",
+         ("실험",)),
+        ("순위 차이와 검증된 성능 우열의 구분",
+         ("순위",)),
+        ("실패·결측을 그대로 보고한다는 서술",
+         ("결측",)),
+        ("최종 후보가 적용 범위 밖이라는 서술",
+         ("적용 범위", "적용범위")),
+        ("생성 분자 RF 점수가 독립 증거가 아니라는 서술",
+         ("독립적인 증거", "독립적 증거", "독립 증거",
+          "독립적인 근거", "독립적 근거")),
+        ("4XUF가 야생형 구조라는 서술",
+         ("4XUF",)),
+    )
+    for label, alts in required:
+        if not any(a in sec8_text for a in alts):
+            errors.append("8절에 필수 한계 내용이 없다: %s" % label)
 
     if errors:
         return fail(errors)

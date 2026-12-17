@@ -1,0 +1,405 @@
+{
+  "title": "FLT3 표적 가상 스크리닝 보고서",
+  "subtitle": "Morgan FP + RandomForest · ADMET-AI · REINVENT4 · GNINA 파이프라인",
+  "sections": [
+    {
+      "num": 1,
+      "title": "서론 — 질병과 타겟 선정",
+      "limit": 500,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: AML 개요, FLT3의 역할과 돌연변이 빈도, 타겟 선정 근거, 4XUF 구조 선정 근거를 쓴다. 근거는 01_context.md. 목표 489자"
+        },
+        {
+          "type": "table",
+          "caption": "FLT3 표적과 도킹 구조 정보 (출처: 01_context.md)",
+          "header": [
+            "항목",
+            "값"
+          ],
+          "rows": [
+            [
+              "단백질",
+              "FLT3 / UniProt P36888"
+            ],
+            [
+              "ChEMBL target",
+              "CHEMBL1974"
+            ],
+            [
+              "구조",
+              "PDB 4XUF, X-ray 3.20 Å"
+            ],
+            [
+              "돌연변이",
+              "없음, 야생형"
+            ],
+            [
+              "리간드",
+              "quizartinib (P30)"
+            ],
+            [
+              "도킹 사슬",
+              "A chain"
+            ]
+          ],
+          "widths": [
+            3.2,
+            13.0
+          ]
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "title": "데이터와 방법",
+      "limit": 700,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: 데이터 출처(ChEMBL_37, CHEMBL1974), 활성·비활성 기준, 분할 방식, 파이프라인 전체 구성을 쓴다. 근거는 02_models.md와 03_results.md. 목표 700자"
+        },
+        {
+          "type": "figure",
+          "file": "fig01_pchembl_dist.png",
+          "caption": "pChEMBL 분포와 활성 기준선. (experiment/figures/fig01_pchembl_dist.png)"
+        },
+        {
+          "type": "figure",
+          "file": "fig02_scaffold_and_split.png",
+          "caption": "골격 분포와 scaffold split 구성. (experiment/figures/fig02_scaffold_and_split.png)"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "title": "활성 예측 모델 비교",
+      "limit": 600,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: 활성 예측 모델 비교(Morgan FP+RF, Morgan FP+LR, ChemBERTa, Chemprop)와 지표, 최종 모델 선정 근거, 계산자원 제약을 쓴다. 근거는 02_models.md와 03_results.md. 목표 522자"
+        },
+        {
+          "type": "table",
+          "caption": "활성 예측 모델 성능 비교 (ROC-AUC / PR-AUC)",
+          "header": [
+            "모델",
+            "Val ROC",
+            "Val PR",
+            "Test ROC",
+            "Test PR"
+          ],
+          "rows": [
+            [
+              "Morgan + RF",
+              "0.8756",
+              "0.8980",
+              "0.8631",
+              "0.9124"
+            ],
+            [
+              "Morgan + LR",
+              "0.8496",
+              "0.8773",
+              "0.8268",
+              "0.8746"
+            ],
+            [
+              "ChemBERTa + LR",
+              "0.7882",
+              "0.7923",
+              "0.8043",
+              "0.8654"
+            ],
+            [
+              "Chemprop",
+              "0.6519",
+              "0.6727",
+              "0.6082",
+              "0.7051"
+            ]
+          ],
+          "widths": [
+            5.2,
+            2.3,
+            2.3,
+            2.3,
+            2.3
+          ]
+        },
+        {
+          "type": "figure",
+          "file": "fig03_baseline_val.png",
+          "caption": "Morgan 지문 기준선의 validation 성능. (experiment/figures/fig03_baseline_val.png)"
+        },
+        {
+          "type": "figure",
+          "file": "fig04_val_model_comparison.png",
+          "caption": "네 모델의 validation 비교. (experiment/figures/fig04_val_model_comparison.png)"
+        },
+        {
+          "type": "figure",
+          "file": "fig05_chemprop_training.png",
+          "caption": "Chemprop 기본·조정 설정의 학습 추세. 절대 PR-AUC는 인용하지 않았다. (experiment/figures/fig05_chemprop_training.png)"
+        },
+        {
+          "type": "figure",
+          "file": "fig06_final_test.png",
+          "caption": "최종 test ROC·PR 및 validation 대비 변화. (experiment/figures/fig06_final_test.png)"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "title": "라이브러리 축소와 스크리닝",
+      "limit": 500,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: 라이브러리 축소 단계별 결과와 ADMET 필터 A·B 기준을 쓴다. 근거는 03_results.md. 목표 500자"
+        },
+        {
+          "type": "figure",
+          "file": "fig07_screening.png",
+          "caption": "라이브러리 필터 깔때기, 활성 점수 분포, logP–hERG 관계. (experiment/figures/fig07_screening.png)"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "title": "적용 범위 점검",
+      "limit": 500,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: 적용 범위 점검 방법과 최근접 Tanimoto 결과, 그 해석을 쓴다. 근거는 03_results.md. 목표 499자"
+        },
+        {
+          "type": "figure",
+          "file": "fig09_domain.png",
+          "caption": "집단별 물성·최근접 Tanimoto와 적용 범위 필터. (experiment/figures/fig09_domain.png)"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "title": "생성 모델에 의한 탐색 확장",
+      "limit": 500,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: REINVENT4 생성 조건, 목표 함수 구성, 유효·고유 분자 수, 신규성과 다양성을 쓴다. 근거는 03_results.md. 목표 500자"
+        },
+        {
+          "type": "figure",
+          "file": "fig08_reinvent.png",
+          "caption": "REINVENT 학습 단계의 종합·RF 점수와 신규성. (experiment/figures/fig08_reinvent.png)"
+        },
+        {
+          "type": "table",
+          "caption": "생성 분자 다양성과 신규성",
+          "header": [
+            "항목",
+            "결과"
+          ],
+          "rows": [
+            [
+              "유효율",
+              "31,654 / 32,000 (98.9%)"
+            ],
+            [
+              "고유율",
+              "31,215 / 31,654 (98.6%)"
+            ],
+            [
+              "고유 고리형 골격",
+              "26,773종"
+            ],
+            [
+              "ChEMBL 전량 대비 신규 골격",
+              "93.6%"
+            ],
+            [
+              "ADMET A∩B",
+              "1,194개"
+            ]
+          ],
+          "widths": [
+            6.0,
+            10.2
+          ]
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "title": "도킹과 최종 후보",
+      "limit": 700,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: 도킹 설정, 재도킹 1위 자세 RMSD 1.813 Å, 종합 순위 산출 방법, 최종 후보, 세 기준의 Spearman 상관(RF-도킹 0.239, 적용범위-도킹 -0.072, RF-적용범위 0.312)을 쓴다. 이 네 수치는 반드시 포함한다. 근거는 03_results.md. 목표 691자"
+        },
+        {
+          "type": "figure",
+          "file": "fig10_final_ranking.png",
+          "caption": "활성·도킹·적용 범위의 관계와 종합 순위. (experiment/figures/fig10_final_ranking.png)"
+        },
+        {
+          "type": "figure",
+          "file": "fig11_structures.png",
+          "caption": "최종 후보 구조: CHEMBL498947·CHEMBL3447394는 ChEMBL, G20807·G07923·G01553·G13265은 REINVENT de novo, REF_AC220은 기준 물질이다. (experiment/figures/fig11_structures.png)"
+        },
+        {
+          "type": "table",
+          "caption": "최종 후보와 기준 물질",
+          "header": [
+            "순위",
+            "분자",
+            "출처",
+            "RF",
+            "도킹",
+            "적용범위",
+            "평균순위"
+          ],
+          "rows": [
+            [
+              "1",
+              "CHEMBL498947",
+              "ChEMBL",
+              "0.677",
+              "7.219",
+              "0.493",
+              "2.83"
+            ],
+            [
+              "2",
+              "G20807",
+              "REINVENT",
+              "0.621",
+              "6.993",
+              "0.493",
+              "8.17"
+            ],
+            [
+              "3",
+              "G07923",
+              "REINVENT",
+              "0.641",
+              "7.157",
+              "0.414",
+              "11.00"
+            ],
+            [
+              "4",
+              "G01553",
+              "REINVENT",
+              "0.623",
+              "7.245",
+              "0.388",
+              "14.00"
+            ],
+            [
+              "5",
+              "G13265",
+              "REINVENT",
+              "0.692",
+              "6.646",
+              "0.387",
+              "17.50"
+            ],
+            [
+              "6",
+              "G20789",
+              "REINVENT",
+              "0.550",
+              "6.888",
+              "0.431",
+              "19.67"
+            ],
+            [
+              "기준",
+              "REF_AC220",
+              "승인 약물",
+              "—",
+              "8.517",
+              "—",
+              "—"
+            ]
+          ],
+          "widths": [
+            1.1,
+            3.5,
+            2.5,
+            1.7,
+            1.8,
+            2.0,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "title": "한계",
+      "limit": 400,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: SKILL.md 5절의 한계 6가지를 모두 쓴다. 목표 398자"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "title": "재현 정보",
+      "limit": 200,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TODO: 재현에 필요한 고정값 요약을 쓴다. 근거는 03_results.md. 목표 159자"
+        },
+        {
+          "type": "table",
+          "caption": "실행 환경과 검증 정보 (출처: experiment/run_metadata.json)",
+          "header": [
+            "항목",
+            "값"
+          ],
+          "rows": [
+            [
+              "Python / 환경",
+              "3.11.18 / flt3"
+            ],
+            [
+              "GPU",
+              "RTX 4060 8GB"
+            ],
+            [
+              "RDKit / sklearn",
+              "2026.9.2 / 1.9.1"
+            ],
+            [
+              "REINVENT",
+              "4.8.24, seed 42"
+            ],
+            [
+              "GNINA",
+              "v1.3.3, seed 42, exhaustiveness 16"
+            ],
+            [
+              "재도킹",
+              "RMSD 1.813 Å, 통과"
+            ]
+          ],
+          "widths": [
+            4.0,
+            12.2
+          ]
+        }
+      ]
+    }
+  ]
+}

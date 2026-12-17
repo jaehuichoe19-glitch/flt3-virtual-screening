@@ -98,6 +98,10 @@ def main():
             errors.append("절 항목이 객체가 아니다.")
             continue
         num = section.get("num")
+        if not isinstance(num, int):
+            errors.append("절 번호가 정수가 아니다: %r" % num)
+        if not isinstance(section.get("title"), str) or not section.get("title", "").strip():
+            errors.append("%s절 제목이 비어 있다." % num)
         if num in by_num:
             errors.append("%s절이 중복됐다." % num)
         by_num[num] = section
@@ -122,12 +126,23 @@ def main():
                 used_figures.append(filename)
                 if filename not in FIGURES:
                     errors.append("허용되지 않은 그림 파일: %r" % filename)
+                elif not os.path.isfile(os.path.join("experiment", "figures", filename)):
+                    errors.append("그림 파일이 실제로 없다: experiment/figures/%s" % filename)
                 if not block.get("caption"):
                     errors.append("%s절 그림 캡션이 비어 있다." % num)
+                elif "experiment/figures/" not in block.get("caption", ""):
+                    errors.append("%s절 그림 캡션에 원본 상대경로가 없다." % num)
             elif kind == "table":
                 table_count += 1
                 if not block.get("header") or not isinstance(block.get("rows"), list):
                     errors.append("%s절 표의 header/rows가 없다." % num)
+                else:
+                    header = block.get("header")
+                    if not isinstance(header, list) or not all(str(x).strip() for x in header):
+                        errors.append("%s절 표의 header가 올바른 배열이 아니다." % num)
+                    for row_i, row in enumerate(block.get("rows", []), 1):
+                        if not isinstance(row, list) or len(row) != len(header):
+                            errors.append("%s절 표 %d행의 열 수가 header와 다르다." % (num, row_i))
                 if not block.get("caption"):
                     errors.append("%s절 표 캡션이 비어 있다." % num)
             else:
@@ -136,6 +151,10 @@ def main():
             errors.append("%s절 본문이 %d자 초과했다 (%d/%d)." %
                           (num, chars - LIMITS[num], chars, LIMITS[num]))
 
+    if len(sections) != 9:
+        errors.append("sections는 정확히 9개여야 한다 (현재 %d개)." % len(sections))
+    if [s.get("num") for s in sections if isinstance(s, dict)] != list(range(1, 10)):
+        errors.append("sections 순서는 1절부터 9절까지여야 한다.")
     for num in range(1, 10):
         if num not in by_num:
             errors.append("%s절이 없다." % num)
@@ -176,6 +195,17 @@ def main():
     for label, alts in required:
         if not any(a in sec8_text for a in alts):
             errors.append("8절에 필수 한계 내용이 없다: %s" % label)
+
+    # 템플릿을 그대로 둔 채 통과하는 일을 막는다.
+    for s_ in sections:
+        for b in s_.get("blocks", []):
+            if not isinstance(b, dict) or b.get("type") != "p":
+                continue
+            if "TODO" in (b.get("text") or ""):
+                errors.append(
+                    "%s절에 템플릿 자리표시(TODO)가 남아 있다. "
+                    "그 문단을 실제 본문으로 교체한다." % s_.get("num"))
+                break
 
     # SKILL.md 5-2절. 분량을 줄이는 과정에서 반복해서 소실된 수치들이라
     # 본문·표·캡션 어디에 있든 존재 여부만 기계적으로 확인한다.

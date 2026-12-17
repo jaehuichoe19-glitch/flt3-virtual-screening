@@ -13,3 +13,6 @@ data/interim/
 _scratch/
 __pycache__/
 ~$*
+
+# 파이프라인 실행 로그 (실행할 때마다 생성)
+report/_check_*.txt

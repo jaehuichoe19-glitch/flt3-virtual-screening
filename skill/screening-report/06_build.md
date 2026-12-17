@@ -54,6 +54,15 @@ JSON 문법 오류가 나면 해당 JSON만 고친다. 표·그림 번호는 조
 
 ## 4. 실행
 
+권장 실행은 통합 실행기 하나다. 이 명령은 작업 디렉터리를 저장소 루트로
+고정하고 UTF-8 로그를 `report/_check_pipeline.txt`에 남긴다.
+
+```
+python skill/screening-report/run_report.py
+```
+
+개별 단계가 필요한 감사 상황에서만 아래 명령을 사용한다.
+
 ```
 python skill/screening-report/validate_report.py report/report_content.json
 python skill/screening-report/build_report.py report/report_content.json
@@ -66,11 +75,13 @@ python skill/screening-report/build_report.py report/report_content.json
   다시 실행한다. 사용자에게 묻지 않는다.
   통과할 때까지 반복한다. 전체 JSON을 처음부터 다시 쓰지 않는다.
 
-### 4-0. 시간 제한
+### 4-0. 실행 제한
 
-이 단계는 최대 2회만 실행한다. 첫 실행이 통과하면 즉시 종료한다. 실패하면
-가장 큰 초과 절의 `p` 블록만 한 번 줄인 뒤 두 번째 실행한다. 두 번째 실행도
-실패하면 더 고치지 않고 현재 산출물과 실패 사유를 최종 응답에 표시한다.
+`validate_report.py`와 `build_report.py`는 각각 최대 3회 실행한다. 첫 실행이
+통과하면 즉시 종료한다. 실패하면 `_check_validate.txt` 또는 `_check_build.txt`가
+지목한 한 종류의 문제만 고친다. 세 번째 실행도 실패하면 더 고치지 않고 현재
+산출물과 실패 사유를 최종 응답에 표시한다. 검증 통과 뒤에는 본문을 다시 쓰지
+않는다.
 
 ## 4-1. 점검표의 숫자가 유일한 기준이다
 
@@ -82,9 +93,9 @@ python skill/screening-report/build_report.py report/report_content.json
 
 ## 4-2. 실패 시 종료 규칙
 
-검증 또는 자가 점검 실패 후 수정은 한 번만 허용한다. 두 번째 실행이 실패하면
-`통과할 때까지 반복`하지 않고, 현재 생성된 파일·실패 항목·검산 결과를 그대로
-최종 응답에 표시한다. 이 규칙이 아래의 일반적인 수정 설명보다 우선한다.
+검증 또는 자가 점검 실패 후 수정은 위의 세 실행 상한 안에서만 허용한다.
+실패 원인이 글자 수라면 문장을 새로 쓰지 말고 해당 절의 기존 문장을 삭제한다.
+필수 수치·한계 문장·그림·표를 삭제해 통과시키지 않는다.
 
 ## 5. 줄일 때
 

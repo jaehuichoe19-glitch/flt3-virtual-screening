@@ -7,6 +7,7 @@ It never reads the large screening CSV files.
 """
 
 import json
+import io
 import os
 import sys
 
@@ -29,7 +30,50 @@ def fail(messages):
     return 1
 
 
+
+class _Tee(object):
+    """콘솔과 report/_check.txt 양쪽에 쓴다.
+    윈도우 PowerShell이 한글을 깨뜨려도 파일은 UTF-8로 온전히 남는다."""
+
+    def __init__(self, stream, path):
+        self._stream = stream
+        self._fh = None
+        try:
+            d = os.path.dirname(path)
+            if d and not os.path.isdir(d):
+                os.makedirs(d)
+            self._fh = io.open(path, "w", encoding="utf-8", newline="\n")
+        except Exception:
+            self._fh = None
+
+    def write(self, text):
+        try:
+            self._stream.write(text)
+        except Exception:
+            pass
+        if self._fh is not None:
+            try:
+                self._fh.write(text)
+            except Exception:
+                pass
+        return len(text)
+
+    def flush(self):
+        for t in (self._stream, self._fh):
+            if t is not None:
+                try:
+                    t.flush()
+                except Exception:
+                    pass
+
+
+def _install_tee(path):
+    tee = _Tee(sys.stdout, path)
+    sys.stdout = tee
+    return tee
+
 def main():
+    _install_tee(os.path.join("report", "_check_validate.txt"))
     if len(sys.argv) != 2:
         print("사용법: python validate_report.py report/report_content.json")
         return 2
@@ -132,6 +176,34 @@ def main():
     for label, alts in required:
         if not any(a in sec8_text for a in alts):
             errors.append("8절에 필수 한계 내용이 없다: %s" % label)
+
+    # SKILL.md 5-2절. 분량을 줄이는 과정에서 반복해서 소실된 수치들이라
+    # 본문·표·캡션 어디에 있든 존재 여부만 기계적으로 확인한다.
+    _REQUIRED_NUMBERS = (
+        ("재도킹 1위 자세 RMSD", ("1.813",)),
+        ("Spearman RF 활성 vs 도킹", ("0.239",)),
+        ("Spearman 적용 범위 vs 도킹", ("0.072",)),
+        ("Spearman RF 활성 vs 적용 범위", ("0.312",)),
+    )
+    blob = []
+    for s_ in sections:
+        for b in s_.get("blocks", []):
+            if not isinstance(b, dict):
+                continue
+            blob.append(b.get("text", "") or "")
+            blob.append(b.get("caption", "") or "")
+            hdr = b.get("header") or []
+            if isinstance(hdr, list):
+                blob.extend(str(c) for c in hdr)
+            for row in (b.get("rows") or []):
+                if isinstance(row, list):
+                    blob.extend(str(c) for c in row)
+    alltext = " ".join(blob)
+    for label, alts in _REQUIRED_NUMBERS:
+        if not any(a in alltext for a in alts):
+            errors.append(
+                "필수 검증 수치가 없다: %s (%s). SKILL.md 5-2절 참조."
+                % (label, " 또는 ".join(alts)))
 
     if errors:
         return fail(errors)

@@ -40,6 +40,7 @@ Solar Pro 4 가 하는 일은 본문 내용을 담은 JSON 파일 하나를 쓰�
 """
 
 import json
+import io
 import os
 import sys
 
@@ -65,6 +66,8 @@ FIGURE_CM = 16.5
 # 본문 합계 상한. SKILL.md 4절의 절별 상한을 모두 더한 값과 같아야 한다
 # (500+700+600+500+500+500+700+400+200 = 4,600). 과제 기준은 "4,500자 내외".
 TOTAL_LIMIT = 4600
+REQUIRED_FIGS = 11       # 04_figures.md 기준. 늘리지 않는다
+REQUIRED_TABLES = 5      # 04_figures.md 기준. 늘리지 않는다
 MAX_FIG_PER_PAGE = 3    # 참고용 (강제하지 않음)
 
 KFONT = "맑은 고딕"
@@ -406,7 +409,11 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
     print("%-33s %8d %8d  %s"
           % ("합계 (본문 문단만)", total, TOTAL_LIMIT, "OK" if total_ok else "초과"))
     print("")
-    print("그림 %d개 (폭 %.1fcm 고정)   표 %d개" % (fig_no, FIGURE_CM, tbl_no))
+    fig_ok = fig_no == REQUIRED_FIGS
+    tbl_ok = tbl_no == REQUIRED_TABLES
+    print("그림 %d개 / %d개  %s     표 %d개 / %d개  %s"
+          % (fig_no, REQUIRED_FIGS, "OK" if fig_ok else "불일치",
+             tbl_no, REQUIRED_TABLES, "OK" if tbl_ok else "불일치"))
     print("본문 %.0fpt / 여백 %.1fcm / 캡션 %.0fpt 회색 기울임"
           % (BODY_PT, MARGIN_CM, CAPTION_PT))
     print("저장 위치: %s" % out_path)
@@ -417,10 +424,22 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
         for p in problems:
             print("  - %s" % p)
 
-    failed = bool(problems) or bool(over) or not total_ok
+    failed = (bool(problems) or bool(over) or not total_ok
+              or not fig_ok or not tbl_ok)
     if failed:
         print("")
         print("점검 실패.")
+        if not tbl_ok:
+            print("")
+            print("표가 %d개다. 반드시 %d개여야 한다."
+                  % (tbl_no, REQUIRED_TABLES))
+            print("04_figures.md 목록에 없는 표는 전부 삭제한다.")
+            print("표를 새로 만들지 않는다. 분량을 줄이려고 표를 추가하면 안 된다.")
+        if not fig_ok:
+            print("")
+            print("그림이 %d개다. 반드시 %d개여야 한다."
+                  % (fig_no, REQUIRED_FIGS))
+            print("04_figures.md 목록과 정확히 일치시킨다.")
         if over:
             worst = max(over, key=lambda c: c["chars"] - c["limit"])
             print("")
@@ -430,17 +449,68 @@ def report_selfcheck(counts, fig_no, tbl_no, problems, out_path=OUT_PATH):
             print("  다른 절은 건드리지 않는다. 고친 뒤 이 명령을 다시 실행한다.")
             print("")
             print("줄이는 방법: (a) 앞 절에서 이미 말한 내용이 담긴 문장을 통째로 삭제")
-            print("             (b) 수치가 나열된 문장은 표로 옮기고 본문에는 결론만")
+            print("             (b) 수치가 나열된 문장은 그 절에 이미 있는 표의")
+            print("                 행으로 옮기고 본문에는 결론만 남긴다.")
+            print("                 표를 새로 만들지 않는다. 표는 총 %d개로 고정이다."
+                  % REQUIRED_TABLES)
             print("             (c) 수식어와 접속 표현 삭제")
             print("문장을 새로 쓰지 말고 있는 문장을 지운다. 새로 쓰면 더 길어진다.")
             print("단어를 다른 표기로 바꾸지 말 것. 숫자는 03_results.md 그대로.")
     else:
         print("")
-        print("점검 통과.")
+        print("점검 통과. 보고서가 완성됐다.")
+        print("")
+        print("여기서 작업을 끝낸다. 본문을 더 다듬지 않는다.")
+        print("분량이 상한에 가깝거나 문장이 아쉬워 보여도 수정하지 않는다.")
+        print("JSON을 다시 열지 않는다. 이 스크립트를 다시 실행하지 않는다.")
+        print("SKILL.md 0-4절 형식으로 결과를 보고하고 종료한다.")
     return 1 if failed else 0
 
 
+
+class _Tee(object):
+    """콘솔과 report/_check.txt 양쪽에 쓴다.
+    윈도우 PowerShell이 한글을 깨뜨려도 파일은 UTF-8로 온전히 남는다."""
+
+    def __init__(self, stream, path):
+        self._stream = stream
+        self._fh = None
+        try:
+            d = os.path.dirname(path)
+            if d and not os.path.isdir(d):
+                os.makedirs(d)
+            self._fh = io.open(path, "w", encoding="utf-8", newline="\n")
+        except Exception:
+            self._fh = None
+
+    def write(self, text):
+        try:
+            self._stream.write(text)
+        except Exception:
+            pass
+        if self._fh is not None:
+            try:
+                self._fh.write(text)
+            except Exception:
+                pass
+        return len(text)
+
+    def flush(self):
+        for t in (self._stream, self._fh):
+            if t is not None:
+                try:
+                    t.flush()
+                except Exception:
+                    pass
+
+
+def _install_tee(path):
+    tee = _Tee(sys.stdout, path)
+    sys.stdout = tee
+    return tee
+
 def main():
+    _install_tee(os.path.join("report", "_check_build.txt"))
     if len(sys.argv) < 2:
         print("사용법: python build_report.py <content.json>")
         return 2

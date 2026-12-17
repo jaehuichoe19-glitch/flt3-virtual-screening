@@ -207,6 +207,16 @@ def main():
                     "그 문단을 실제 본문으로 교체한다." % s_.get("num"))
                 break
 
+    # 과제 조건: 보고서에 실제 작성 모델명을 명시한다.
+    sec9 = " ".join(
+        b.get("text", "") for b in by_num.get(9, {}).get("blocks", [])
+        if isinstance(b, dict) and b.get("type") == "p"
+    )
+    if "solar" not in sec9.lower():
+        errors.append(
+            "9절에 사용 모델명이 없다. 실제로 실행 중인 모델명을 적는다 "
+            "(예: 사용 모델: Solar Mini 4.5 (solar-mini-4-5)).")
+
     # SKILL.md 5-2절. 분량을 줄이는 과정에서 반복해서 소실된 수치들이라
     # 본문·표·캡션 어디에 있든 존재 여부만 기계적으로 확인한다.
     _REQUIRED_NUMBERS = (

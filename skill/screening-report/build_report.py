@@ -190,6 +190,9 @@ def _add_title(doc, title, subtitle_lines):
     p.paragraph_format.space_after = Pt(4)
     _set_font(p.add_run(title), TITLE_PT, bold=True)
 
+    if isinstance(subtitle_lines, str):
+        # 문자열 한 줄을 넘겨도 글자 단위로 쪼개지지 않게 한다.
+        subtitle_lines = [subtitle_lines] if subtitle_lines.strip() else []
     for line in subtitle_lines or []:
         sp = doc.add_paragraph()
         sp.alignment = WD_ALIGN_PARAGRAPH.CENTER

@@ -156,6 +156,16 @@ python skill/screening-report/verify.py
 31,215행 × 108열이라 읽으면 작업이 끝나지 않는다. 필요한 값은 전부 `verify.py`가
 출력한다. 다른 수치가 필요하면 `03_results.md`에서 찾는다.
 
+## 1-1. 필요한 패키지
+
+조판에 **python-docx** 하나가 필요하다. 나머지는 파이썬 기본 모듈이다.
+`run_report.py`가 실행 시작 시 설치 여부를 확인하고 **없을 때만** 설치한다.
+자동 설치가 막힌 환경이면 아래를 직접 실행한 뒤 다시 시도한다.
+
+```
+python -m pip install python-docx
+```
+
 ## 1-2. 출력이 깨져 보일 때 (윈도우)
 
 윈도우 PowerShell은 한글 출력을 `2�� p0:` 처럼 깨뜨려 보여줄 때가 있다.

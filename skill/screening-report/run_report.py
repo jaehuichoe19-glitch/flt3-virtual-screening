@@ -55,9 +55,47 @@ def _run(label: str, args: list[str], out: io.TextIOBase) -> int:
     return proc.returncode
 
 
+
+def _ensure_docx(out: io.TextIOBase) -> bool:
+    """조판에 필요한 python-docx가 있는지 확인하고, 없을 때만 설치한다."""
+    try:
+        import docx  # noqa: F401
+        msg = "python-docx 확인됨."
+        out.write("\n=== 0/3 의존성 확인 ===\n" + msg + "\n")
+        print(msg)
+        return True
+    except ImportError:
+        pass
+
+    msg = "python-docx가 없어 설치한다: %s -m pip install python-docx" % sys.executable
+    out.write("\n=== 0/3 의존성 확인 ===\n" + msg + "\n")
+    print(msg)
+    proc = subprocess.run(
+        [sys.executable, "-m", "pip", "install", "python-docx"],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, encoding="utf-8", errors="replace",
+    )
+    out.write(proc.stdout)
+    try:
+        import docx  # noqa: F401
+    except ImportError:
+        fail = ("python-docx를 설치하지 못했다. 아래를 직접 실행한 뒤 다시 시도한다.\n"
+                "    %s -m pip install python-docx\n" % sys.executable)
+        out.write(fail)
+        print(fail)
+        return False
+    ok = "설치 완료."
+    out.write(ok + "\n")
+    print(ok)
+    return True
+
+
 def main() -> int:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     with io.open(LOG, "w", encoding="utf-8", newline="\n") as out:
+        if not _ensure_docx(out):
+            return 3
+
         if not CONTENT.is_file():
             message = "내용 파일이 없음: %s" % CONTENT.relative_to(ROOT)
             print(message)

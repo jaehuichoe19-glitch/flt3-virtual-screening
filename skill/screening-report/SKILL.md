@@ -105,8 +105,9 @@ python skill/screening-report/run_report.py
    템플릿의 고정 목록과 대조한 뒤 `run_report.py`를 다시 실행한다.
 8. 통과한 뒤 파일명·쪽수·핵심 수치를 다시 확인해 보고한다.
 
-`report/content/sec*.md` 방식은 기존 결과를 감사하거나 특정 절을 수동 수정할 때만
-사용하는 호환 방식이다. 새 보고서 생성에서는 JSON 하나 방식을 사용한다.
+`build_report.py`는 절별 마크다운 디렉터리(`report/content/sec*.md`)도 입력으로
+받지만, 이 저장소는 단일 JSON만 제공한다. **보고서 생성에는
+`report/report_content.json`을 쓴다.**
 
 ## 0-4. 최종 응답 형식 (필수)
 

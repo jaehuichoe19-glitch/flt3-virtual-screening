@@ -20,7 +20,7 @@
 
 새 보고서는 `report/report_content.json` 하나를 사용한다. 이 방식은 모델의
 파일 쓰기와 중단 지점을 줄이고 `build_report.py`의 JSON 입력 형식을 그대로
-사용한다. 기존 `report/content/sec*.md` 형식은 호환·감사용으로만 유지한다.
+사용한다. `report/content/sec*.md` 디렉터리 형식도 입력으로 받지만 이 저장소는 단일 JSON만 제공한다.
 
 JSON 검증 실패 시에는 지적된 절의 `blocks`만 고친다. 전체 JSON을 다시 쓰지 않는다.
 
